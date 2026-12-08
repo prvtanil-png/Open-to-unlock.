@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b1026">
+<title>Open to unlock 🔓</title>
+<style>
+:root{--pink:#ff83ad;--gold:#ffdc98;--cream:#fff4e8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#673253 0,#2b1836 43%,#100b19 100%);overflow-x:hidden}
+body{min-height:100vh;display:grid;place-items:center;padding:18px;overflow:hidden}
+.card{width:min(760px,100%);min-height:min(760px,94vh);position:relative;display:grid;place-items:center;text-align:center;padding:clamp(22px,5vw,48px) 20px;border:1px solid #ffdda055;border-radius:30px;background:linear-gradient(145deg,#32172fdf,#130e21f2);box-shadow:0 25px 90px #0009,inset 0 0 55px #ffb5d51a;overflow:hidden}
+.glow{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(75px);opacity:.22;pointer-events:none;background:#ff579c}
+.glow.one{top:-130px;left:-110px}.glow.two{right:-130px;bottom:-130px;background:#ffc35d}
+.screen{position:relative;z-index:2;width:100%;animation:fade .7s ease both}
+.hidden{display:none!important}
+.eyebrow{font:600 .72rem Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#f8b9d0}
+h1{font-size:clamp(2.15rem,7vw,4.3rem);line-height:1.08;margin:14px 0;color:#ffe4ad;text-shadow:0 0 24px #ffb94d55}
+p{font-size:clamp(1rem,3vw,1.22rem);line-height:1.7;color:#fbe8e9;margin:13px auto;max-width:580px}
+.small{font: .82rem Arial,sans-serif;color:#d9b8cb;letter-spacing:.4px}
+.decor{font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:7px;margin:12px 0}
+.question{font-size:clamp(1.45rem,4.8vw,2.35rem);line-height:1.3;color:#ffe6c5;margin:22px auto;max-width:560px}
+button{border:0;border-radius:999px;padding:14px 26px;margin:10px 6px 0;background:linear-gradient(110deg,#ff83ad,#df3e80);color:white;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 9px 26px #ed438455;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.1)}
+button:focus-visible{outline:3px solid #ffe6a6;outline-offset:4px}
+.secondary{background:#ffffff12;border:1px solid #ffd9e477;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.pill{display:inline-block;border:1px solid #ffd9e477;border-radius:999px;padding:8px 15px;color:#ffd9a0;font: .78rem Arial,sans-serif;letter-spacing:1px;margin-top:8px}
+.progress{height:3px;width:min(260px,70%);background:#ffffff20;border-radius:9px;margin:22px auto 0;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff78a9,#ffd77a);transition:width .5s}
+.cake-area{height:310px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin:0 auto 4px}
+.cake{width:min(360px,78vw);height:104px;position:absolute;bottom:24px;border-radius:50%/18%;background:linear-gradient(#ffe0c1 0 17%,#f8a6a5 18% 30%,#a83d69 31% 100%);box-shadow:0 18px 30px #0008,inset 0 -12px 20px #702244}
+.cake:before{content:"";position:absolute;left:0;right:0;top:-14px;height:43px;border-radius:50%;background:linear-gradient(#fff4dd,#ffc8c0 75%);box-shadow:inset 0 -5px 9px #e98c9a}
+.icing{position:absolute;z-index:1;bottom:115px;width:min(360px,78vw);height:25px;border-radius:50%;background:#fff0d9;filter:drop-shadow(0 4px 4px #0004)}
+.candle{position:absolute;z-index:3;bottom:133px;width:23px;height:120px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff4e8 0 10px,#fa75a4 10px 18px);box-shadow:inset -4px 0 5px #a23a5b66,0 3px 8px #0005}
+.wick{position:absolute;top:-10px;left:10px;width:3px;height:12px;background:#38212a;border-radius:3px}
+.flame{position:absolute;top:-48px;left:-2px;width:27px;height:43px;background:radial-gradient(ellipse at 50% 70%,#fff9b0 0 13%,#ffcf4e 35%,#ff7b22 68%,transparent 72%);border-radius:55% 45% 55% 45%;transform:rotate(4deg);filter:drop-shadow(0 0 12px #ffb52e);animation:flicker .16s infinite alternate}
+.flame.off{opacity:0;animation:none}
+.smoke{position:absolute;top:-45px;left:9px;width:8px;height:8px;border-radius:50%;opacity:0;background:#d8c9d1;filter:blur(3px)}
+.smoke.rise{animation:smoke 2.3s ease-out forwards}
+.blow-prompt{color:#ffdda0;font-size:1.08rem;font-weight:bold}
+.countdown{font: .8rem Arial,sans-serif;color:#e8c5d4;letter-spacing:1px}
+.message h1{font-size:clamp(2.5rem,8vw,4.8rem);background:linear-gradient(90deg,#fff2bb,#ffb5d2,#ffe9a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{display:inline-block;padding:9px 25px;margin:5px 0 12px;border-radius:999px;background:linear-gradient(90deg,#d92e73,#a92b68);box-shadow:0 8px 25px #e94a8650;color:#fff1df;font-size:clamp(1.45rem,5vw,2.1rem);font-style:italic}
+.final-line{font-size:clamp(1.04rem,3.2vw,1.3rem);color:#ffe4e7}
+.signature{margin-top:18px;color:#f5c77c;font-style:italic}
+.sparkle,.flower{position:absolute;z-index:1;pointer-events:none;top:-45px;animation:rain linear forwards}
+.heart{position:absolute;bottom:-45px;z-index:1;pointer-events:none;animation:rise linear forwards}
+@keyframes flicker{from{transform:rotate(-5deg) scale(.94);opacity:.88}to{transform:rotate(5deg) scale(1.07);opacity:1}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.55}100%{opacity:0;transform:translate(18px,-90px) scale(5)}}
+@keyframes rain{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.1}}
+@keyframes rise{to{transform:translate3d(var(--drift),-115vh,0) rotate(30deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.card{min-height:92vh;padding:25px 14px}.cake-area{height:275px}.cake{bottom:20px;height:90px}.icing{bottom:98px}.candle{bottom:116px;height:108px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite">
+<div class="glow one"></div><div class="glow two"></div>
+
+<section class="screen" id="intro">
+  <div class="decor">🌷 ✨ 🌹</div>
+  <div class="eyebrow">A little mystery awaits</div>
+  <h1>Open to unlock 🔓</h1>
+  <p>Someone has made a little something to brighten your day…</p>
+  <div class="pill">A tiny surprise, made with care</div>
+  <p class="small">Shall we begin?</p>
+  <button id="beginBtn">Yes, let's begin 💗</button>
+  <div class="progress"><span id="bar"></span></div>
+</section>
+
+<section class="screen hidden" id="q1">
+  <div class="decor">🦋 🌸 🦋</div>
+  <div class="eyebrow">Before we unlock it…</div>
+  <div class="question">First question: are you ready for a little happiness?</div>
+  <button class="next" data-next="q2">Of course! 😊</button>
+  <button class="secondary next" data-next="q2">I'm curious… 👀</button>
+</section>
+
+<section class="screen hidden" id="q2">
+  <div class="decor">💖 ✨ 💖</div>
+  <div class="eyebrow">One more thing</div>
+  <div class="question">Can you promise to keep that lovely smile with you?</div>
+  <button class="next" data-next="q3">I promise! 🌷</button>
+  <button class="secondary next" data-next="q3">I'll try my best 💕</button>
+</section>
+
+<section class="screen hidden" id="q3">
+  <div class="decor">🎀 🔐 🎀</div>
+  <div class="eyebrow">The final little question</div>
+  <div class="question">Are you ready to unlock your special surprise?</div>
+  <p class="small">There's a birthday wish waiting just for you.</p>
+  <button id="unlockBtn">Unlock my surprise 🔓</button>
+</section>
+
+<section class="screen hidden" id="candle">
+  <div class="eyebrow">A wish just for you</div>
+  <h1 style="font-size:clamp(2rem,6vw,3.2rem)">Make a wish…</h1>
+  <div class="cake-area">
+    <div class="cake"></div><div class="icing"></div>
+    <div class="candle"><div class="wick"></div><div class="flame" id="flame"></div><div class="smoke" id="smoke"></div></div>
+  </div>
+  <p class="blow-prompt" id="blowPrompt">Take a deep breath… then blow out your candle! 💨</p>
+  <p class="countdown" id="countdown">Let your candle glow for a few seconds…</p>
+  <button id="blowBtn" disabled>I've blown it! 💨</button>
+  <p class="small">You can tap the button when you're ready to blow.</p>
+</section>
+
+<section class="screen hidden message" id="greeting">
+  <div class="decor">🌸 🌹 💐 🌷</div>
+  <div class="eyebrow">A wish from the heart</div>
+  <h1>Happy Birthday</h1>
+  <div class="name">Komal jii 💖</div>
+  <p class="final-line">Have a beautiful journey ahead, filled with happiness, love and endless reasons to smile.</p>
+  <p>And now, don't feel sad. Be happy.<br>Don't let your smile fade — keep it charming, just the way it is. ✨</p>
+  <div class="decor">🌺 🌼 🌷 🌹 🌻</div>
+  <p class="signature">With warm wishes,<br>Anil</p>
+  <button class="secondary" id="againBtn">Replay the surprise ↻</button>
+</section>
+</main>
+<script>
+const ids=['intro','q1','q2','q3','candle','greeting'];
+const screens=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+const bar=document.getElementById('bar'),flame=document.getElementById('flame'),smoke=document.getElementById('smoke');
+const blowBtn=document.getElementById('blowBtn'),countdown=document.getElementById('countdown'),prompt=document.getElementById('blowPrompt');
+let timers=[],countTimer=null,seconds=5,done=false;
+function clearAll(){timers.forEach(clearTimeout);timers=[];if(countTimer)clearInterval(countTimer);countTimer=null}
+function show(id){Object.values(screens).forEach(s=>s.classList.add('hidden'));screens[id].classList.remove('hidden');}
+function progress(n){bar.style.width=n+'%'}
+function shower(){
+ const flowers=['🌸','🌹','🌷','💐','🌺','🌼','🌻','✨','🌟'];
+ for(let i=0;i<65;i++){const e=document.createElement('span');e.className='flower';e.textContent=flowers[Math.floor(Math.random()*flowers.length)];e.style.left=Math.random()*100+'%';e.style.fontSize=(17+Math.random()*24)+'px';e.style.setProperty('--drift',(Math.random()*230-115)+'px');e.style.animationDuration=(4+Math.random()*5)+'s';e.style.animationDelay=(Math.random()*1.4)+'s';document.getElementById('card').appendChild(e);setTimeout(()=>e.remove(),11000)}
+ for(let i=0;i<32;i++){const e=document.createElement('span');e.className='heart';e.textContent=['💗','💕','❤️','💞','💖'][i%5];e.style.left=Math.random()*100+'%';e.style.fontSize=(18+Math.random()*22)+'px';e.style.setProperty('--drift',(Math.random()*160-80)+'px');e.style.animationDuration=(5+Math.random()*4)+'s';e.style.animationDelay=(Math.random()*2)+'s';document.getElementById('card').appendChild(e);setTimeout(()=>e.remove(),11000)}
+}
+function extinguish(){
+ if(done)return;done=true;clearAll();flame.classList.add('off');smoke.classList.add('rise');prompt.textContent='Wish made! Let the magic begin… ✨';countdown.textContent='A shower of flowers and love is on its way…';blowBtn.disabled=true;shower();
+ timers.push(setTimeout(()=>{show('greeting');shower()},2200));
+}
+function startCandle(){
+ clearAll();done=false;flame.classList.remove('off');smoke.classList.remove('rise');blowBtn.disabled=true;seconds=5;show('candle');prompt.textContent='Take a deep breath… then blow out your candle! 💨';countdown.textContent='Your candle is glowing… 5';shower();
+ countTimer=setInterval(()=>{seconds--;countdown.textContent=seconds>0?'Your candle is glowing… '+seconds:'Now make your wish and blow!';if(seconds<=0){clearInterval(countTimer);countTimer=null;blowBtn.disabled=false}},1000);
+}
+document.getElementById('beginBtn').onclick=()=>{progress(25);show('q1')};
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>{progress(b.dataset.next==='q2'?50:75);show(b.dataset.next)});
+document.getElementById('unlockBtn').onclick=()=>{progress(100);startCandle()};
+blowBtn.onclick=extinguish;
+document.getElementById('againBtn').onclick=()=>{clearAll();progress(0);show('intro')};
+</script>
+</body>
+</html>
